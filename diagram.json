@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "author": "ISHIMWE KARANGWA Cyrille & NIYONKURU Olivier - University of Rwanda",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-v1",
+      "id": "esp32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -180,
+      "left": 200,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 200,
+      "left": -180,
+      "attrs": { "label": "CO Before Filter (MQ-7 sim)" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 200,
+      "left": 50,
+      "attrs": { "label": "CO After Filter (MQ-7 sim)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -100,
+      "left": -220,
+      "attrs": { "color": "green", "label": "SAFE" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow",
+      "top": -100,
+      "left": -170,
+      "attrs": { "color": "yellow", "label": "WARNING" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -100,
+      "left": -120,
+      "attrs": { "color": "red", "label": "DANGER" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -60,
+      "left": -220,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -60,
+      "left": -170,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -60,
+      "left": -120,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": -180,
+      "left": -220,
+      "attrs": { "volume": "0.5" }
+    }
+  ],
+  "connections": [
+    [ "esp32:3V3",  "lcd:VCC",  "red",   [] ],
+    [ "esp32:GND",  "lcd:GND",  "black", [] ],
+    [ "esp32:21",   "lcd:SDA",  "blue",  [] ],
+    [ "esp32:22",   "lcd:SCL",  "yellow",[] ],
+
+    [ "esp32:3V3",  "pot1:VCC", "red",   [] ],
+    [ "esp32:GND",  "pot1:GND", "black", [] ],
+    [ "pot1:SIG",   "esp32:34", "green", [] ],
+
+    [ "esp32:3V3",  "pot2:VCC", "red",   [] ],
+    [ "esp32:GND",  "pot2:GND", "black", [] ],
+    [ "pot2:SIG",   "esp32:35", "orange",[] ],
+
+    [ "esp32:25",   "r1:1",     "green", [] ],
+    [ "r1:2",       "ledGreen:A","green",[] ],
+    [ "ledGreen:K", "esp32:GND","black", [] ],
+
+    [ "esp32:26",   "r2:1",     "yellow",[] ],
+    [ "r2:2",       "ledYellow:A","yellow",[] ],
+    [ "ledYellow:K","esp32:GND","black", [] ],
+
+    [ "esp32:27",   "r3:1",     "red",   [] ],
+    [ "r3:2",       "ledRed:A", "red",   [] ],
+    [ "ledRed:K",   "esp32:GND","black", [] ],
+
+    [ "esp32:14",   "buzzer:1", "purple",[] ],
+    [ "esp32:GND",  "buzzer:2", "black", [] ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
